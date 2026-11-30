@@ -22,6 +22,7 @@ The target site is unreachable from some networks (curl times out); use the brow
 - Rendering follows the original site's logic, driven by API fields rather than local tables:
   - the progress stepper is the image `img/svg/<ui.svg>` (five stages: Inicio, Verificación, Producción, Embalaje, Correo/Retiro; colour = done/current/problem). Stage logic lives server-side; do not guess stages from status text.
   - `ui.icon`, `ui.texto_front`, `ui.class_panel_color` (gris/celeste/verde), `ui.texto_cuerpo` (HTML, passed through `safeHtml`) and `ui.historico` build the panel and history box. `tramitesUI` may hold up to two entries.
+  - the Correo Argentino tracking link (`CORREO_TRACKING`, DNI and passport forms) shows when `data.correo == 'CA'` and either `ui.texto_front` is `Correo` or `ui.texto_cuerpo` has the `texto_epigrafe_correo` caption. Don't rely on `estado_label`: it was still `EMBALADO` on a parcel already out for delivery.
   - special cases handled before normal rendering: `data.accion == 24` (CPI), `id_ultimo_estado` 111 (Migraciones) and 534 (suspended), and `response.errors`.
 - UI state: one case is shown at a time (`cards` map, `current`, `busy` set guard against races); switching cases removes the old card immediately and shows a loading placeholder. Saved case numbers and their last status live in page `localStorage` (`mm-restore-nums`, `mm-restore-last`) and are offered as a focus dropdown; nothing is fetched on page load.
 - All interface text is Spanish and lives in the `t` object at the top of `content.js`. Code comments are English.

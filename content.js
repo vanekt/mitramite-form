@@ -11,6 +11,12 @@
   const TT_MIGRACIONES = 111;
   const TT_SUSPENDIDO = 534;
 
+  // Correo Argentino tracking forms by document type; the case number has to be typed in there by hand
+  const CORREO_TRACKING = {
+    DNI: 'https://www.correoargentino.com.ar/formularios/ondng',
+    PASAPORTE: 'https://www.correoargentino.com.ar/formularios/onpa',
+  };
+
   if (document.getElementById('mm-restore')) return;
 
   // ---------- UI texts ----------
@@ -19,7 +25,7 @@
     confirmDelete: n => `¿Quitar el trámite #${n} de la lista?`, removeTitle: 'Quitar de la lista',
     refresh: 'Actualizar', loading: 'Cargando…', error: 'ERROR',
     status: 'Estado', previous: 'Anterior', delivery: 'Entrega', office: 'Oficina', filed: 'Iniciado', history: 'Historial',
-    jsonLink: 'API JSON',
+    jsonLink: 'API JSON', trackCorreo: 'Seguir el envío en Correo Argentino',
     cpi: 'Iniciaste un trámite para obtener el Certificado de Pre-identificación. Para saber el estado, escribí por WhatsApp al 11-5805-8813 con tu nombre y apellido o N° de ID trámite.',
     migraciones: 'Migraciones está analizando tu trámite.',
     suspendido: 'Tu trámite se encuentra suspendido porque tenés la radicación vencida o próxima a vencer. Acercate a Migraciones para regularizar la situación.',
@@ -113,6 +119,7 @@
   #mm-restore .verde{background:#d9f0dc}
   #mm-restore .body b{display:block}
   #mm-restore .body .texto_epigrafe_correo{font-style:italic;font-size:13px}
+  #mm-restore a.track{display:table;margin-top:12px;color:#0b6bb0;font-size:14px;font-weight:600;text-decoration:underline}
   #mm-restore .histlink{display:block;margin:10px 0 0 auto;padding:0;border:0;background:none;color:#0b6bb0;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
   #mm-restore .histbox{margin-top:8px}
   #mm-restore ul.tl{margin:0;padding:0 0 0 18px;list-style:square;font-size:13px}
@@ -246,6 +253,14 @@
     const body = el('div', { className: `body ${color}`.trim() });
     body.innerHTML = safeHtml(ui.texto_cuerpo);
     if (body.textContent.trim()) panel.append(body);
+
+    // only when the case is already with the courier and the courier is Correo Argentino. Either sign is enough:
+    // the "Correo" panel title or the courier caption in the body. Not estado_label, it can still be "EMBALADO" then
+    const withCourier = ui.texto_front === 'Correo' || /texto_epigrafe_correo/.test(ui.texto_cuerpo);
+    const trackUrl = d.correo === 'CA' && withCourier && CORREO_TRACKING[ui.tipo_tramite || d.tipo_tramite];
+    if (trackUrl) {
+      panel.append(el('a', { className: 'track', href: trackUrl, target: '_blank', rel: 'noreferrer', textContent: t.trackCorreo }));
+    }
 
     const hist = ui.historico || [];
     if (hist.length) {
