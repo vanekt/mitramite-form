@@ -32,7 +32,7 @@
       confirmDelete: n => `¿Quitar el trámite #${n} de la lista?`, removeTitle: 'Quitar de la lista',
       changed: was => `El estado cambió. Antes: ${was}`,
       refresh: 'Actualizar', loading: 'Cargando…', error: 'ERROR',
-      status: 'Estado', previous: 'Anterior', delivery: 'Entrega', office: 'Oficina', filed: 'Iniciado',
+      status: 'Estado', previous: 'Anterior', delivery: 'Entrega', office: 'Oficina', address: 'Domicilio de entrega', type: 'Tipo', klass: 'Clase', filed: 'Iniciado',
       history: stage => `Historial ${stage.toLowerCase()}`.trim(),
       jsonLink: 'API JSON', trackCorreo: 'Seguir el envío en Correo Argentino',
       reviewAsk: '¿Te resultó útil la extensión?', reviewLink: 'Dejá una reseña en Chrome Web Store',
@@ -46,7 +46,7 @@
       confirmDelete: n => `Remove application #${n} from the list?`, removeTitle: 'Remove from the list',
       changed: was => `The status has changed. Previously: ${was}`,
       refresh: 'Refresh', loading: 'Loading…', error: 'ERROR',
-      status: 'Status', previous: 'Previous', delivery: 'Delivery', office: 'Office', filed: 'Filed',
+      status: 'Status', previous: 'Previous', delivery: 'Delivery', office: 'Office', address: 'Delivery address', type: 'Type', klass: 'Class', filed: 'Filed',
       // the stage title comes from the site in Spanish, so it goes in brackets instead of into the phrase
       history: stage => (stage ? `History (${stage})` : 'History'),
       jsonLink: 'API JSON', trackCorreo: 'Track the parcel on Correo Argentino',
@@ -61,7 +61,7 @@
       confirmDelete: n => `Убрать заявку #${n} из списка?`, removeTitle: 'Убрать из списка',
       changed: was => `Статус изменился. Был: ${was}`,
       refresh: 'Обновить', loading: 'Загрузка…', error: 'ОШИБКА',
-      status: 'Статус', previous: 'Предыдущий', delivery: 'Получение', office: 'Офис', filed: 'Подана',
+      status: 'Статус', previous: 'Предыдущий', delivery: 'Получение', office: 'Офис', address: 'Адрес доставки', type: 'Тип', klass: 'Класс', filed: 'Подана',
       // the stage title comes from the site in Spanish, so it goes in brackets instead of into the phrase
       history: stage => (stage ? `История (${stage})` : 'История'),
       jsonLink: 'API JSON', trackCorreo: 'Отследить посылку на Correo Argentino',
@@ -406,11 +406,17 @@
     // "embalado" -> "Embalado"; "(PAS) en ..." and "eDNI exportado" stay as is (first word is not purely lowercase)
     const cap = str => str.replace(/^(\p{Ll})(\p{Ll}*)(?=\s|$)/u, (_, a, b) => a.toUpperCase() + b);
     const withDate = (str, date) => (str ? `${cap(str)}${date ? ` (${date})` : ''}` : '');
+    // the filled format of direccion is unknown: take a string or a flat object
+    const address = [d.direccion].flatMap(a => (a && typeof a === 'object' ? Object.values(a) : [a]))
+      .map(part => String(part ?? '').trim()).filter(Boolean).join(', ');
     const rows = [
       [t.status, withDate(d.descripcion_ultimo_estado, d.fecha_ultimo_estado), true],
       [t.previous, withDate(d.descripcion_anteultimo_estado, d.fecha_anteultimo_estado)],
       [t.delivery, d.tipo_retiro],
       [t.office, d.oficina_remitente && d.oficina_remitente.descripcion],
+      [t.address, address],
+      [t.type, d.tipo_dni == '24' ? '24hs' : d.tipo_dni],
+      [t.klass, d.clase_tramite],
       [t.filed, d.fecha_toma],
     ].filter(r => r[1]);
     const dl = el('dl', { className: 'sum' });

@@ -13,7 +13,7 @@ Extensión de Chrome que restaura el formulario de consulta de trámites en http
 ## Funciones
 
 - Formulario de consulta en la página: ingresá el número de trámite y mirá su estado.
-- Etapas del proceso (Inicio, Verificación, Producción, Embalaje, Correo), estado actual y anterior, forma de entrega, oficina y fecha de inicio.
+- Etapas del proceso (Inicio, Verificación, Producción, Embalaje, Correo), estado actual y anterior, forma de entrega, oficina, tipo de servicio (regular, exprés, 24 h), clase de trámite y fecha de inicio, además del domicilio de entrega cuando el sitio lo envía.
 - Historial completo de seguimiento, incluidos los movimientos del correo.
 - Enlace al seguimiento de Correo Argentino cuando el documento ya está en el correo.
 - Recuerda los números que consultaste y te los sugiere al hacer foco en el campo; no se consulta nada hasta que elijas uno.
