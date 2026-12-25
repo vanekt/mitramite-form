@@ -3,6 +3,7 @@
   const ACTION = 'submit_tramite';
   const STORE_KEY = 'mm-restore-nums';
   const LAST_KEY = 'mm-restore-last'; // case number -> last known status, shown in the suggestions
+  const LANG_KEY = 'mm-restore-lang'; // interface language, saved only when picked with the switch
   const HOST_SELECTORS = ['body > main > div:nth-child(1) > div', 'main', 'body'];
   const REFRESH_ICON = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
   const CHEVRON_ICON = '<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';
@@ -20,15 +21,31 @@
   if (document.getElementById('mm-restore')) return;
 
   // ---------- UI texts ----------
-  const t = {
-    title: 'Seguimiento de trámite', placeholder: 'Número de trámite', check: 'Consultar estado',
-    confirmDelete: n => `¿Quitar el trámite #${n} de la lista?`, removeTitle: 'Quitar de la lista',
-    refresh: 'Actualizar', loading: 'Cargando…', error: 'ERROR',
-    status: 'Estado', previous: 'Anterior', delivery: 'Entrega', office: 'Oficina', filed: 'Iniciado', history: 'Historial',
-    jsonLink: 'API JSON', trackCorreo: 'Seguir el envío en Correo Argentino',
-    cpi: 'Iniciaste un trámite para obtener el Certificado de Pre-identificación. Para saber el estado, escribí por WhatsApp al 11-5805-8813 con tu nombre y apellido o N° de ID trámite.',
-    migraciones: 'Migraciones está analizando tu trámite.',
-    suspendido: 'Tu trámite se encuentra suspendido porque tenés la radicación vencida o próxima a vencer. Acercate a Migraciones para regularizar la situación.',
+  // only the extension's own texts; data returned by the site is shown as received
+  const TEXTS = {
+    es: {
+      title: 'Seguimiento de trámite', placeholder: 'Número de trámite', check: 'Consultar estado', language: 'Idioma',
+      confirmDelete: n => `¿Quitar el trámite #${n} de la lista?`, removeTitle: 'Quitar de la lista',
+      refresh: 'Actualizar', loading: 'Cargando…', error: 'ERROR',
+      status: 'Estado', previous: 'Anterior', delivery: 'Entrega', office: 'Oficina', filed: 'Iniciado',
+      history: stage => `Historial ${stage.toLowerCase()}`.trim(),
+      jsonLink: 'API JSON', trackCorreo: 'Seguir el envío en Correo Argentino',
+      cpi: 'Iniciaste un trámite para obtener el Certificado de Pre-identificación. Para saber el estado, escribí por WhatsApp al 11-5805-8813 con tu nombre y apellido o N° de ID trámite.',
+      migraciones: 'Migraciones está analizando tu trámite.',
+      suspendido: 'Tu trámite se encuentra suspendido porque tenés la radicación vencida o próxima a vencer. Acercate a Migraciones para regularizar la situación.',
+    },
+    ru: {
+      title: 'Отслеживание статуса заявки', placeholder: 'Номер заявки', check: 'Проверить статус', language: 'Язык',
+      confirmDelete: n => `Убрать заявку #${n} из списка?`, removeTitle: 'Убрать из списка',
+      refresh: 'Обновить', loading: 'Загрузка…', error: 'ОШИБКА',
+      status: 'Статус', previous: 'Предыдущий', delivery: 'Получение', office: 'Офис', filed: 'Подана',
+      // the stage title comes from the site in Spanish, so it goes in brackets instead of into the phrase
+      history: stage => (stage ? `История (${stage})` : 'История'),
+      jsonLink: 'API JSON', trackCorreo: 'Отследить посылку на Correo Argentino',
+      cpi: 'Вы подали заявку на получение Certificado de Pre-identificación. Чтобы узнать статус, напишите в WhatsApp на номер 11-5805-8813, указав имя и фамилию или ID заявки.',
+      migraciones: 'Migraciones рассматривает вашу заявку.',
+      suspendido: 'Ваша заявка приостановлена, потому что срок вашей резиденции истёк или скоро истечёт. Обратитесь в Migraciones, чтобы урегулировать ситуацию.',
+    },
   };
 
   const getToken = () => new Promise((ok, no) =>
@@ -71,11 +88,19 @@
     try { localStorage.setItem(key, JSON.stringify(v)); } catch { /* ignore */ }
   };
 
+  let lang = readJson(LANG_KEY, null);
+  if (lang !== 'es' && lang !== 'ru') lang = /^ru(-|$)/i.test(navigator.language) ? 'ru' : 'es';
+  let t = TEXTS[lang];
+
   // ---------- UI ----------
   const css = `
   #mm-restore{font:14px/1.5 system-ui,sans-serif;max-width:860px;margin:24px auto;padding:0 16px;color:#1f2933}
   #mm-restore *{box-sizing:border-box}
-  #mm-restore h2{margin:0 0 12px;font-size:20px}
+  #mm-restore h2{margin:0;font-size:20px}
+  #mm-restore .titlebar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+  #mm-restore .lang{display:flex;flex:none;gap:4px}
+  #mm-restore .lang button{padding:3px 10px;background:#eef1f4;color:#1f2933;font-size:12px}
+  #mm-restore .lang button[aria-pressed=true]{background:#0b7285;color:#fff}
   #mm-restore form{display:flex;gap:8px;flex-wrap:wrap}
   #mm-restore .combo{position:relative;flex:1 1 220px}
   #mm-restore input{width:100%;padding:10px;border:1px solid #b8c4ce;border-radius:8px;font:inherit}
@@ -161,26 +186,41 @@
   }
   `;
 
-  const input = el('input', {
-    type: 'text', inputMode: 'numeric', placeholder: t.placeholder, autocomplete: 'off',
-  });
+  const input = el('input', { type: 'text', inputMode: 'numeric', autocomplete: 'off' });
   const sugg = el('div', { className: 'sugg', hidden: true });
   const combo = el('div', { className: 'combo' }, input, sugg);
-  const btn = el('button', { type: 'submit', textContent: t.check });
+  const btn = el('button', { type: 'submit' });
   const form = el('form', {}, combo, btn);
   const list = el('div');
+  const title = el('h2');
+  const langButtons = Object.keys(TEXTS).map(code => el('button', {
+    type: 'button', textContent: code.toUpperCase(), lang: code, onclick: () => setLang(code),
+  }));
+  const langSwitch = el('div', { className: 'lang', role: 'group' }, ...langButtons);
   const root = el('section', { id: 'mm-restore' },
     el('style', { textContent: css }),
-    el('h2', { textContent: t.title }),
+    el('div', { className: 'titlebar' }, title, langSwitch),
     form,
     list,
   );
+
+  // texts of the parts that stay on the page; cards are rebuilt instead
+  function applyTexts() {
+    root.lang = lang;
+    title.textContent = t.title;
+    input.placeholder = t.placeholder;
+    btn.textContent = t.check;
+    langSwitch.setAttribute('aria-label', t.language);
+    langButtons.forEach(b => b.setAttribute('aria-pressed', String(b.lang === lang)));
+  }
+  applyTexts();
 
   let nums = readJson(STORE_KEY, []);
   let lastStatus = readJson(LAST_KEY, {});
   const cards = new Map();
   const busy = new Set();
   let current = null; // number of the case currently shown
+  let shown = null; // { num, outcome, failed } behind the card on screen, to rebuild it in another language
 
   // ---------- saved cases ----------
   function remember(num, status) {
@@ -198,6 +238,7 @@
     writeJson(LAST_KEY, lastStatus);
     cards.get(num)?.remove();
     cards.delete(num);
+    if (shown?.num === num) shown = null;
     return true;
   }
 
@@ -272,7 +313,7 @@
         ul.append(el('li', {}, el('time', { textContent: h.FechaCambio || h.fecha || '' }), event));
       });
       const box = el('div', { className: `histbox ${color}`.trim() }, ul);
-      const label = `${t.history} ${(ui.texto_front || '').toLowerCase()}`.trim();
+      const label = t.history(ui.texto_front || '');
       const link = el('button', { type: 'button', className: 'histlink' });
       const sync = () => { link.textContent = `${box.hidden ? '↓' : '↑'} ${label}`; };
       link.onclick = () => { box.hidden = !box.hidden; sync(); };
@@ -404,38 +445,80 @@
     card.querySelectorAll('button').forEach(b => { b.disabled = on; });
   }
 
+  const renderPlaceholder = num => el('div', { className: 'card placeholder' },
+    el('div', { className: 'head' }, el('span', { className: 'num', textContent: `#${num}` })),
+    el('div', { className: 'meta', style: 'margin-top:8px', textContent: t.loading }));
+
+  // outcome of a request: { resp } with the API response, or { error } when there is none
+  const renderOutcome = (num, outcome) => ('resp' in outcome
+    ? renderOk(num, outcome.resp)
+    : { card: renderErr(num, outcome.error) });
+
+  // warning above the kept data when a later refresh has failed
+  const renderWarn = (num, failed) =>
+    el('div', { className: 'warn', textContent: renderOutcome(num, failed).card.textContent });
+
+  function setLang(code) {
+    if (code === lang) return;
+    lang = code;
+    t = TEXTS[lang];
+    writeJson(LANG_KEY, lang);
+    applyTexts();
+    if (!sugg.hidden) renderSugg();
+
+    // rebuild the card from what is already here: no new request to the site
+    const old = cards.get(current);
+    if (!old) return;
+    let card;
+    if (shown?.num === current) {
+      card = withActions(current, renderOutcome(current, shown.outcome).card);
+      if (shown.failed) card.prepend(renderWarn(current, shown.failed));
+    } else {
+      card = renderPlaceholder(current);
+    }
+    old.replaceWith(card);
+    cards.set(current, card);
+    setLoading(card, busy.has(current));
+  }
+
   async function refresh(num) {
     if (busy.has(num)) return;
     busy.add(num);
     current = num;
     // different case: drop old cards right away and show a loading placeholder
     cards.forEach((c, n) => { if (n !== num) { c.remove(); cards.delete(n); } });
-    let old = cards.get(num);
-    if (!old) {
-      old = el('div', { className: 'card placeholder' },
-        el('div', { className: 'head' }, el('span', { className: 'num', textContent: `#${num}` })),
-        el('div', { className: 'meta', style: 'margin-top:8px', textContent: t.loading }));
-      list.append(old);
-      cards.set(num, old);
+    if (shown?.num !== num) shown = null;
+    if (!cards.has(num)) {
+      const placeholder = renderPlaceholder(num);
+      list.append(placeholder);
+      cards.set(num, placeholder);
     }
-    setLoading(old, true);
+    setLoading(cards.get(num), true);
     try {
-      let result;
+      let outcome, result;
       try {
-        result = renderOk(num, await fetchTramite(num));
+        outcome = { resp: await fetchTramite(num) };
+        result = renderOutcome(num, outcome);
       } catch (e) {
-        result = { card: renderErr(num, (e && e.message) || e) };
+        outcome = { error: (e && e.message) || e };
+        result = renderOutcome(num, outcome);
       }
       const { card, status } = result;
       if (status !== undefined) remember(num, status);
       if (current !== num) return; // another case was picked while this request was in flight
 
+      // looked up only now: switching the language during the request replaces the card
+      const old = cards.get(num);
+      if (!old) return; // removed from the list during the request
+
       // if a refresh fails, keep the data already shown
       if (!old.classList.contains('placeholder') && !old.classList.contains('err') && card.classList.contains('err')) {
+        shown.failed = outcome;
         old.querySelector('.warn')?.remove();
-        old.prepend(el('div', { className: 'warn', textContent: card.textContent }));
+        old.prepend(renderWarn(num, outcome));
         return;
       }
+      shown = { num, outcome };
       withActions(num, card);
       old.replaceWith(card);
       cards.set(num, card);

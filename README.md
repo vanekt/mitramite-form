@@ -17,7 +17,7 @@ Chrome extension that restores the trámite status lookup form on https://mitram
 - Full tracking history, including postal service events.
 - Remembers the numbers you looked up and suggests them when you focus the field; nothing is requested until you pick one.
 - One-click refresh, responsive layout for small windows.
-- The interface is in Spanish, like the site.
+- Interface in Spanish or Russian, switchable with the ES / RU buttons (Russian by default in a Russian browser). Statuses and other texts that come from the site stay in Spanish.
 
 ## Install
 
