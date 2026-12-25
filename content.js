@@ -4,10 +4,13 @@
   const STORE_KEY = 'mm-restore-nums';
   const LAST_KEY = 'mm-restore-last'; // case number -> last known status, shown in the suggestions
   const LANG_KEY = 'mm-restore-lang'; // interface language, saved only when picked with the switch
-  const REVIEWS_URL = 'https://chromewebstore.google.com/detail/unofficial-mitramite-stat/afjbckgljnnaimdckbgaigfjnnmlobai/reviews';
+  const STORE_URL = 'https://chromewebstore.google.com/detail/unofficial-mitramite-stat/afjbckgljnnaimdckbgaigfjnnmlobai';
+  const REVIEWS_URL = `${STORE_URL}/reviews`;
   const HOST_SELECTORS = ['body > main > div:nth-child(1) > div', 'main', 'body'];
   const REFRESH_ICON = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
   const CHEVRON_ICON = '<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';
+  const SHARE_ICON = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>';
+  const CHECK_ICON = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
   // special states the original site shows as a plain message instead of the progress view
   const TT_CPI = 24;
   const TT_MIGRACIONES = 111;
@@ -33,6 +36,7 @@
       history: stage => `Historial ${stage.toLowerCase()}`.trim(),
       jsonLink: 'API JSON', trackCorreo: 'Seguir el envío en Correo Argentino',
       reviewAsk: '¿Te resultó útil la extensión?', reviewLink: 'Dejá una reseña en Chrome Web Store',
+      or: 'o', share: 'compartí la extensión', copied: 'Copiado',
       cpi: 'Iniciaste un trámite para obtener el Certificado de Pre-identificación. Para saber el estado, escribí por WhatsApp al 11-5805-8813 con tu nombre y apellido o N° de ID trámite.',
       migraciones: 'Migraciones está analizando tu trámite.',
       suspendido: 'Tu trámite se encuentra suspendido porque tenés la radicación vencida o próxima a vencer. Acercate a Migraciones para regularizar la situación.',
@@ -47,6 +51,7 @@
       history: stage => (stage ? `История (${stage})` : 'История'),
       jsonLink: 'API JSON', trackCorreo: 'Отследить посылку на Correo Argentino',
       reviewAsk: 'Расширение пригодилось?', reviewLink: 'Оставьте отзыв в Chrome Web Store',
+      or: 'или', share: 'поделитесь расширением', copied: 'Скопировано',
       cpi: 'Вы подали заявку на получение Certificado de Pre-identificación. Чтобы узнать статус, напишите в WhatsApp на номер 11-5805-8813, указав имя и фамилию или ID заявки.',
       migraciones: 'Migraciones рассматривает вашу заявку.',
       suspendido: 'Ваша заявка приостановлена, потому что срок вашей резиденции истёк или скоро истечёт. Обратитесь в Migraciones, чтобы урегулировать ситуацию.',
@@ -176,9 +181,12 @@
   #mm-restore .js{color:#a7f3d0}
   #mm-restore .jn{color:#fcd34d}
   #mm-restore .jb{color:#f9a8d4}
-  #mm-restore .review{margin-top:12px;color:#6b7885;font-size:13px}
+  #mm-restore .review{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin-top:12px;color:#6b7885;font-size:13px}
   #mm-restore .review[hidden]{display:none}
-  #mm-restore .review a{color:#0b6bb0;text-decoration:underline}
+  #mm-restore .review a,#mm-restore .review button{color:#0b6bb0;text-decoration:underline}
+  #mm-restore .review button{display:inline-flex;align-items:center;gap:5px;padding:0;border:0;background:none;font:inherit;font-weight:500;cursor:pointer}
+  #mm-restore .shareurl{flex-basis:100%;overflow-wrap:anywhere;user-select:all}
+  #mm-restore .shareurl[hidden]{display:none}
   @media(max-width:600px){
     #mm-restore{margin:16px auto;padding:0 12px}
     #mm-restore form{flex-direction:column}
@@ -209,7 +217,17 @@
   // review request: a permanent line under the card, outside the card list so that cards are rebuilt without it
   const reviewAsk = el('span');
   const reviewLink = el('a', { href: REVIEWS_URL, target: '_blank', rel: 'noreferrer' });
-  const review = el('div', { className: 'review', hidden: true }, reviewAsk, ' ', reviewLink);
+  // share link: copies the store address; if the clipboard is unavailable, shows it to be copied by hand
+  const reviewOr = el('span');
+  const shareLabel = el('span');
+  const shareLink = el('button', { type: 'button', onclick: () => share() });
+  const setShare = (icon, text) => {
+    shareLabel.textContent = text;
+    shareLink.innerHTML = icon; // after the text, like the external-link mark the site adds to the review link
+    shareLink.prepend(shareLabel);
+  };
+  const shareUrl = el('span', { className: 'shareurl', hidden: true, textContent: STORE_URL });
+  const review = el('div', { className: 'review', hidden: true }, el('span', {}, reviewAsk, ' ', reviewLink), reviewOr, shareLink, shareUrl);
   const root = el('section', { id: 'mm-restore' },
     el('style', { textContent: css }),
     el('div', { className: 'titlebar' }, title, langSwitch),
@@ -228,8 +246,24 @@
     langButtons.forEach(b => b.setAttribute('aria-pressed', String(b.lang === lang)));
     reviewAsk.textContent = t.reviewAsk;
     reviewLink.textContent = t.reviewLink;
+    reviewOr.textContent = t.or;
+    setShare(SHARE_ICON, t.share);
   }
   applyTexts();
+
+  let copiedTimer;
+  async function share() {
+    clearTimeout(copiedTimer);
+    try {
+      await navigator.clipboard.writeText(STORE_URL);
+    } catch {
+      shareUrl.hidden = false;
+      return;
+    }
+    shareUrl.hidden = true;
+    setShare(CHECK_ICON, t.copied);
+    copiedTimer = setTimeout(() => setShare(SHARE_ICON, t.share), 2000);
+  }
 
   let nums = readJson(STORE_KEY, []);
   let lastStatus = readJson(LAST_KEY, {});
