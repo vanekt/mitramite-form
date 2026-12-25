@@ -6,5 +6,9 @@
   "extDescription": {
     "message": "Restaura el formulario de consulta de trámites en mitramite.renaper.gob.ar. Desarrollo independiente, sin relación con el RENAPER.",
     "description": "Short description (max 132 chars). Must state the extension is unofficial and not affiliated with RENAPER."
+  },
+  "popupOpen": {
+    "message": "Consultar estado del trámite",
+    "description": "Button in the toolbar popup that opens the mitramite site."
   }
 }

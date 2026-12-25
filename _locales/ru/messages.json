@@ -6,5 +6,9 @@
   "extDescription": {
     "message": "Возвращает форму проверки статуса заявки на mitramite.renaper.gob.ar. Сделано независимым разработчиком, не связано с RENAPER.",
     "description": "Short description (max 132 chars). Must state the extension is unofficial and not affiliated with RENAPER."
+  },
+  "popupOpen": {
+    "message": "Проверить статус заявки",
+    "description": "Button in the toolbar popup that opens the mitramite site."
   }
 }

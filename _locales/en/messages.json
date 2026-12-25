@@ -6,5 +6,9 @@
   "extDescription": {
     "message": "Restores the trámite status lookup form on mitramite.renaper.gob.ar. Made by an independent developer, not affiliated with RENAPER.",
     "description": "Short description (max 132 chars). Must state the extension is unofficial and not affiliated with RENAPER."
+  },
+  "popupOpen": {
+    "message": "Check application status",
+    "description": "Button in the toolbar popup that opens the mitramite site."
   }
 }

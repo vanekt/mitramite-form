@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A Manifest V3 Chrome extension that restores the trámite status lookup form on https://mitramite.renaper.gob.ar/. The site's own form and result templates were removed from the HTML, but its `busqueda.php` API still works. All logic is in one file, `content.js`, plus `manifest.json` and the `icons/` assets. There is no build step, bundler, package manager, linter or test suite.
+A Manifest V3 Chrome extension that restores the trámite status lookup form on https://mitramite.renaper.gob.ar/. The site's own form and result templates were removed from the HTML, but its `busqueda.php` API still works. All lookup logic is in one file, `content.js`, plus `manifest.json`, the toolbar popup in `popup/` and the `icons/` assets. There is no build step, bundler, package manager, linter or test suite.
 
 ## Languages
 
@@ -16,7 +16,7 @@ A Manifest V3 Chrome extension that restores the trámite status lookup form on 
 
 - Syntax check: `node --check content.js`
 - Install/reload: `chrome://extensions` → Developer mode → "Load unpacked" → this folder; press the reload icon after every edit, then reload the page.
-- Package for the Chrome Web Store: `V=$(sed -n 's/.*"version": "\(.*\)".*/\1/p' manifest.json) && mkdir -p dist && rm -f dist/mitramite-form-$V.zip && zip -q -r dist/mitramite-form-$V.zip manifest.json content.js icons _locales -x '*.DS_Store'` (`dist/` is git-ignored; keep `.git`, `sources/`, `docs/`, `openspec/`, `.claude/` and `CLAUDE.md` out of the zip). The same zip is uploaded to the Web Store and attached to GitHub Releases (tag `v<version>`).
+- Package for the Chrome Web Store: `V=$(sed -n 's/.*"version": "\(.*\)".*/\1/p' manifest.json) && mkdir -p dist && rm -f dist/mitramite-form-$V.zip && zip -q -r dist/mitramite-form-$V.zip manifest.json content.js popup icons _locales -x '*.DS_Store'` (`dist/` is git-ignored; keep `.git`, `sources/`, `docs/`, `openspec/`, `.claude/` and `CLAUDE.md` out of the zip). The same zip is uploaded to the Web Store and attached to GitHub Releases (tag `v<version>`).
 - Live check without installing: the `chrome-devtools` MCP server (project-local config) can open the site; navigate to it, then run `content.js` in the page with `evaluate_script` (`sourcePath` + `format: "script"`). The script is idempotent-guarded by `#mm-restore`, so reload the page before re-injecting.
 
 The target site is unreachable from some networks (curl times out); use the browser tooling instead.
@@ -38,10 +38,11 @@ New features go through OpenSpec: `/opsx:propose` → `/opsx:apply` → `/opsx:a
 - Interface texts are Spanish, English or Russian and live in `TEXTS` at the top of `content.js` (same keys in all; `t` points to the active one). The default follows `navigator.language`. Switching rebuilds the shown card from the kept response (`shown`) without a new request. Data returned by the site is not translated. Code comments are English.
 - All CSS is an inline template string in `content.js`, scoped under `#mm-restore`, with one mobile breakpoint at 600px.
 - The widget mounts into `body > main > div:nth-child(1) > div`, falling back to `main` then `body`.
+- `popup/` is the toolbar icon popup: one link that opens the site in a new tab (no `tabs` permission). It is an extension page, so it uses `chrome.i18n` with strings from `_locales` (it follows the browser language, not the widget's switch) and has no inline scripts.
 
 ## Repo notes
 
-- `manifest.json` needs `minimum_chrome_version` 111 because of `"world": "MAIN"`. `name` and `description` come from `_locales/{en,es,ru}/messages.json` (`default_locale` is `en`) so the Web Store and `chrome://extensions` show them in the user's language; the in-page UI texts have their own ES/EN/RU table in `content.js` and are not part of `_locales`. In every locale the name must keep the "unofficial" wording and the description must say it is not affiliated with RENAPER; don't use RENAPER/government logos or crests (impersonation risk on the Web Store). Chrome's Spanish UI locale `es_419` falls back to `es`.
+- `manifest.json` needs `minimum_chrome_version` 111 because of `"world": "MAIN"`. `name` and `description` come from `_locales/{en,es,ru}/messages.json` (`default_locale` is `en`) so the Web Store and `chrome://extensions` show them in the user's language; the in-page UI texts have their own ES/EN/RU table in `content.js` and are not part of `_locales` (the popup's button text is). In every locale the name must keep the "unofficial" wording and the description must say it is not affiliated with RENAPER; don't use RENAPER/government logos or crests (impersonation risk on the Web Store). Chrome's Spanish UI locale `es_419` falls back to `es`.
 - `icons/` holds PNGs (16/48/128) in the site's header blue `#37bbed`; there is no generator script in the repo.
 - `PRIVACY.md` is linked from the Web Store listing (`https://github.com/vanekt/mitramite-form/blob/main/PRIVACY.md`); update it if the extension starts storing or sending anything new.
 - `sources/` (git-ignored) holds a local copy of the original site's `main.js` and `index.html` for reference only; it is third-party code and must not be committed.
