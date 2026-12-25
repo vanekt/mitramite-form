@@ -19,6 +19,10 @@
     "message": "Оставьте отзыв в Chrome Web Store",
     "description": "Review and share line at the bottom of the toolbar popup."
   },
+  "reviewLinkFirefox": {
+    "message": "Оставьте отзыв в Firefox Add-ons",
+    "description": "Same as reviewLink, shown in Firefox."
+  },
   "reviewOr": {
     "message": "или",
     "description": "Review and share line at the bottom of the toolbar popup."

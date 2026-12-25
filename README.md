@@ -4,7 +4,7 @@
 
 **Install the extension, open https://mitramite.renaper.gob.ar/, and the lookup form is back.**
 
-Chrome extension that restores the trámite status lookup form on https://mitramite.renaper.gob.ar/. The site's own form is no longer displayed, but its status service still works; this extension adds the form back and shows the stage progress, current status and tracking history.
+Chrome and Firefox extension that restores the trámite status lookup form on https://mitramite.renaper.gob.ar/. The site's own form is no longer displayed, but its status service still works; this extension adds the form back and shows the stage progress, current status and tracking history.
 
 **Not affiliated with, endorsed by or connected to RENAPER or the Argentine government.**
 
@@ -33,6 +33,16 @@ Chrome extension that restores the trámite status lookup form on https://mitram
 3. Click **Load unpacked** and select the unzipped folder.
 
 Works in Chrome 111+ and other Chromium-based browsers. Chrome may show a "disable developer mode extensions" notice on startup, and extensions installed this way do not update automatically.
+
+### Firefox
+
+Works in desktop Firefox 140+. The extension is not on Firefox Add-ons yet, so load it temporarily:
+
+1. Download the same ZIP from the [latest release](https://github.com/vanekt/mitramite-form/releases/latest); it must be a release newer than 0.3.0.
+2. Open `about:debugging#/runtime/this-firefox`.
+3. Click **Load Temporary Add-on** and select the ZIP.
+
+Firefox removes a temporary add-on when it is closed.
 
 ## Usage
 

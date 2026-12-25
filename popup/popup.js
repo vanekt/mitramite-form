@@ -1,6 +1,9 @@
 // Extension pages get no __MSG_ substitution in HTML, so texts are filled in here.
 const SITE = 'https://mitramite.renaper.gob.ar/';
-const STORE_URL = 'https://chromewebstore.google.com/detail/unofficial-mitramite-stat/afjbckgljnnaimdckbgaigfjnnmlobai';
+const FIREFOX = navigator.userAgent.includes('Firefox/');
+const STORE_URL = FIREFOX
+  ? 'https://addons.mozilla.org/firefox/addon/mitramite-form'
+  : 'https://chromewebstore.google.com/detail/unofficial-mitramite-stat/afjbckgljnnaimdckbgaigfjnnmlobai';
 const locale = chrome.i18n.getMessage('@@ui_locale').replace('_', '-');
 document.documentElement.lang = locale;
 document.getElementById('name').textContent = chrome.i18n.getMessage('popupTitle');
@@ -30,6 +33,7 @@ chrome.storage.local.get({ cases: [] }, ({ cases }) => {
 // review request and share link, the same as under the card on the site
 const byId = id => document.getElementById(id);
 for (const id of ['reviewAsk', 'reviewLink', 'reviewOr']) byId(id).textContent = chrome.i18n.getMessage(id);
+if (FIREFOX) byId('reviewLink').textContent = chrome.i18n.getMessage('reviewLinkFirefox');
 byId('reviewLink').href = `${STORE_URL}/reviews`;
 byId('shareUrl').textContent = STORE_URL;
 

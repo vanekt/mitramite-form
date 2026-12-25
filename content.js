@@ -6,7 +6,12 @@
   const LANG_KEY = 'mm-restore-lang'; // interface language, saved only when picked with the switch
   const CHECKED_KEY = 'mm-restore-checked'; // case number -> time of the last successful check
   const CASES_EVENT = 'mm-restore:cases'; // tells bridge.js that the saved cases have changed
-  const STORE_URL = 'https://chromewebstore.google.com/detail/unofficial-mitramite-stat/afjbckgljnnaimdckbgaigfjnnmlobai';
+  // content scripts in the page world have no extension APIs, so the browser is told by its user agent
+  const FIREFOX = navigator.userAgent.includes('Firefox/');
+  const STORE_NAME = FIREFOX ? 'Firefox Add-ons' : 'Chrome Web Store';
+  const STORE_URL = FIREFOX
+    ? 'https://addons.mozilla.org/firefox/addon/mitramite-form'
+    : 'https://chromewebstore.google.com/detail/unofficial-mitramite-stat/afjbckgljnnaimdckbgaigfjnnmlobai';
   const REVIEWS_URL = `${STORE_URL}/reviews`;
   const HOST_SELECTORS = ['body > main > div:nth-child(1) > div', 'main', 'body'];
   const REFRESH_ICON = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
@@ -37,7 +42,7 @@
       status: 'Estado', previous: 'Anterior', delivery: 'Entrega', office: 'Oficina', address: 'Domicilio de entrega', type: 'Tipo', klass: 'Clase', filed: 'Iniciado',
       history: stage => `Historial ${stage.toLowerCase()}`.trim(),
       jsonLink: 'API JSON', trackCorreo: 'Seguir el envío en Correo Argentino',
-      reviewAsk: '¿Te resultó útil la extensión?', reviewLink: 'Dejá una reseña en Chrome Web Store',
+      reviewAsk: '¿Te resultó útil la extensión?', reviewLink: `Dejá una reseña en ${STORE_NAME}`,
       or: 'o', share: 'compartí la extensión', copied: 'Copiado',
       cpi: 'Iniciaste un trámite para obtener el Certificado de Pre-identificación. Para saber el estado, escribí por WhatsApp al 11-5805-8813 con tu nombre y apellido o N° de ID trámite.',
       migraciones: 'Migraciones está analizando tu trámite.',
@@ -52,7 +57,7 @@
       // the stage title comes from the site in Spanish, so it goes in brackets instead of into the phrase
       history: stage => (stage ? `History (${stage})` : 'History'),
       jsonLink: 'API JSON', trackCorreo: 'Track the parcel on Correo Argentino',
-      reviewAsk: 'Did you find the extension useful?', reviewLink: 'Leave a review on the Chrome Web Store',
+      reviewAsk: 'Did you find the extension useful?', reviewLink: `Leave a review on ${FIREFOX ? '' : 'the '}${STORE_NAME}`,
       or: 'or', share: 'share the extension', copied: 'Copied',
       cpi: 'You have applied for a Certificado de Pre-identificación. To find out the status, send a WhatsApp message to 11-5805-8813 with your first and last name or your application ID.',
       migraciones: 'Migraciones is reviewing your application.',
@@ -67,7 +72,7 @@
       // the stage title comes from the site in Spanish, so it goes in brackets instead of into the phrase
       history: stage => (stage ? `История (${stage})` : 'История'),
       jsonLink: 'API JSON', trackCorreo: 'Отследить посылку на Correo Argentino',
-      reviewAsk: 'Расширение пригодилось?', reviewLink: 'Оставьте отзыв в Chrome Web Store',
+      reviewAsk: 'Расширение пригодилось?', reviewLink: `Оставьте отзыв в ${STORE_NAME}`,
       or: 'или', share: 'поделитесь расширением', copied: 'Скопировано',
       cpi: 'Вы подали заявку на получение Certificado de Pre-identificación. Чтобы узнать статус, напишите в WhatsApp на номер 11-5805-8813, указав имя и фамилию или ID заявки.',
       migraciones: 'Migraciones рассматривает вашу заявку.',

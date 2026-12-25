@@ -9,6 +9,10 @@
 - To show your recent cases in the toolbar popup, the extension keeps the numbers, last known statuses and check times of the five most recently checked cases in the browser's extension storage as well. The check times are also saved in the site's local storage. This data stays in your browser, opening the popup sends no requests, and removing a case from the list on the site removes it from the popup.
 - If you pick an interface language with the ES / EN / RU switch, that choice is saved in the same local storage. It is not sent anywhere.
 
+## Firefox data declaration
+
+Firefox asks extensions to declare data that leaves the browser, and shows it at installation. This extension declares "personally identifying information" because the trámite number you enter is sent to mitramite.renaper.gob.ar, as described above. The developer does not receive it.
+
 ## What the extension does not do
 
 - It does not collect, transmit or sell any data to the developer or to any third party.

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A Manifest V3 Chrome extension that restores the trámite status lookup form on https://mitramite.renaper.gob.ar/. The site's own form and result templates were removed from the HTML, but its `busqueda.php` API still works. All lookup logic is in one file, `content.js`, plus `bridge.js`, `manifest.json`, the toolbar popup in `popup/` and the `icons/` assets. There is no build step, bundler, package manager, linter or test suite.
+A Manifest V3 extension for Chrome and Firefox (desktop 140+) that restores the trámite status lookup form on https://mitramite.renaper.gob.ar/. The site's own form and result templates were removed from the HTML, but its `busqueda.php` API still works. All lookup logic is in one file, `content.js`, plus `bridge.js`, `manifest.json`, the toolbar popup in `popup/` and the `icons/` assets. There is no build step, bundler, package manager, linter or test suite.
 
 ## Languages
 
@@ -17,7 +17,7 @@ A Manifest V3 Chrome extension that restores the trámite status lookup form on 
 - Syntax check: `node --check content.js && node --check bridge.js && node --check popup/popup.js`
 - Install/reload: `chrome://extensions` → Developer mode → "Load unpacked" → this folder; press the reload icon after every edit, then reload the page.
 - Package for the Chrome Web Store: `V=$(sed -n 's/.*"version": "\(.*\)".*/\1/p' manifest.json) && mkdir -p dist && rm -f dist/mitramite-form-$V.zip && zip -q -r dist/mitramite-form-$V.zip manifest.json content.js bridge.js popup icons _locales -x '*.DS_Store'` (`dist/` is git-ignored; keep `.git`, `sources/`, `docs/`, `openspec/`, `.claude/` and `CLAUDE.md` out of the zip). The file list in `.github/workflows/release.yml` is the source of truth; keep this command in step with it.
-- Release: bump `version` in `manifest.json`, commit, then push the tag `v<version>`. The workflow checks that the tag matches the manifest and the scripts parse, builds the zip and publishes the GitHub Release with it (don't create the release by hand). Upload the same zip to the Chrome Web Store manually.
+- Release: bump `version` in `manifest.json`, commit, then push the tag `v<version>`. The workflow checks that the tag matches the manifest and the scripts parse, builds the zip and publishes the GitHub Release with it (don't create the release by hand). Upload the same zip to the Chrome Web Store and to addons.mozilla.org (AMO) manually.
 - Live check without installing: the `chrome-devtools` MCP server (project-local config) can open the site; navigate to it, then run `content.js` in the page with `evaluate_script` (`sourcePath` + `format: "script"`). The script is idempotent-guarded by `#mm-restore`, so reload the page before re-injecting.
 
 The target site is unreachable from some networks (curl times out); use the browser tooling instead.
@@ -45,6 +45,8 @@ New features go through OpenSpec: `/opsx:propose` → `/opsx:apply` → `/opsx:a
 ## Repo notes
 
 - `manifest.json` needs `minimum_chrome_version` 111 because of `"world": "MAIN"`. `name` and `description` come from `_locales/{en,es,ru}/messages.json` (`default_locale` is `en`) so the Web Store and `chrome://extensions` show them in the user's language; the in-page UI texts have their own ES/EN/RU table in `content.js` and are not part of `_locales` (the popup's button text is). In every locale the name must keep the "unofficial" wording and the description must say it is not affiliated with RENAPER; don't use RENAPER/government logos or crests (impersonation risk on the Web Store). Chrome's Spanish UI locale `es_419` falls back to `es`.
+- One package serves both browsers. `browser_specific_settings.gecko` holds the Firefox id, the minimum version (140, the first with built-in data consent) and `data_collection_permissions` (`personallyIdentifyingInfo`: the number is sent to the site). Chrome ignores the key. There is no `gecko_android`, so AMO lists it for desktop only.
+- Store links and names depend on the browser, detected by user agent in `content.js` and `popup/popup.js` (AMO slug `mitramite-form`; popup text `reviewLinkFirefox`).
 - `icons/` holds PNGs (16/48/128) in the site's header blue `#37bbed`; there is no generator script in the repo.
 - `PRIVACY.md` is linked from the Web Store listing (`https://github.com/vanekt/mitramite-form/blob/main/PRIVACY.md`); update it if the extension starts storing or sending anything new.
 - `sources/` (git-ignored) holds a local copy of the original site's `main.js` and `index.html` for reference only; it is third-party code and must not be committed.
