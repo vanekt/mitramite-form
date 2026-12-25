@@ -6,14 +6,24 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 A Manifest V3 Chrome extension that restores the trámite status lookup form on https://mitramite.renaper.gob.ar/. The site's own form and result templates were removed from the HTML, but its `busqueda.php` API still works. All logic is in one file, `content.js`, plus `manifest.json` and the `icons/` assets. There is no build step, bundler, package manager, linter or test suite.
 
+## Languages
+
+- Talk to the owner in Russian.
+- Everything written into the repository is in English: OpenSpec artifacts, documentation, ideas, code comments and commit messages. The repository is public.
+- Exceptions are translations for users: `README-RU.md`, `README-ES.md`, `_locales/` and the in-page interface texts.
+
 ## Commands
 
 - Syntax check: `node --check content.js`
 - Install/reload: `chrome://extensions` → Developer mode → "Load unpacked" → this folder; press the reload icon after every edit, then reload the page.
-- Package for the Chrome Web Store: `V=$(sed -n 's/.*"version": "\(.*\)".*/\1/p' manifest.json) && mkdir -p dist && rm -f dist/mitramite-form-$V.zip && zip -q -r dist/mitramite-form-$V.zip manifest.json content.js icons _locales -x '*.DS_Store'` (`dist/` is git-ignored; keep `.git`, `sources/`, `docs/` and `CLAUDE.md` out of the zip). The same zip is uploaded to the Web Store and attached to GitHub Releases (tag `v<version>`).
+- Package for the Chrome Web Store: `V=$(sed -n 's/.*"version": "\(.*\)".*/\1/p' manifest.json) && mkdir -p dist && rm -f dist/mitramite-form-$V.zip && zip -q -r dist/mitramite-form-$V.zip manifest.json content.js icons _locales -x '*.DS_Store'` (`dist/` is git-ignored; keep `.git`, `sources/`, `docs/`, `openspec/`, `.claude/` and `CLAUDE.md` out of the zip). The same zip is uploaded to the Web Store and attached to GitHub Releases (tag `v<version>`).
 - Live check without installing: the `chrome-devtools` MCP server (project-local config) can open the site; navigate to it, then run `content.js` in the page with `evaluate_script` (`sourcePath` + `format: "script"`). The script is idempotent-guarded by `#mm-restore`, so reload the page before re-injecting.
 
 The target site is unreachable from some networks (curl times out); use the browser tooling instead.
+
+## Feature workflow
+
+New features go through OpenSpec: `/opsx:propose` → `/opsx:apply` → `/opsx:archive` (artifacts in `openspec/`). The idea backlog is `docs/ideas.md`.
 
 ## Architecture
 
