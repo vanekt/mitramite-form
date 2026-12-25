@@ -26,6 +26,7 @@
     es: {
       title: 'Seguimiento de trámite', placeholder: 'Número de trámite', check: 'Consultar estado', language: 'Idioma',
       confirmDelete: n => `¿Quitar el trámite #${n} de la lista?`, removeTitle: 'Quitar de la lista',
+      changed: was => `El estado cambió. Antes: ${was}`,
       refresh: 'Actualizar', loading: 'Cargando…', error: 'ERROR',
       status: 'Estado', previous: 'Anterior', delivery: 'Entrega', office: 'Oficina', filed: 'Iniciado',
       history: stage => `Historial ${stage.toLowerCase()}`.trim(),
@@ -37,6 +38,7 @@
     ru: {
       title: 'Отслеживание статуса заявки', placeholder: 'Номер заявки', check: 'Проверить статус', language: 'Язык',
       confirmDelete: n => `Убрать заявку #${n} из списка?`, removeTitle: 'Убрать из списка',
+      changed: was => `Статус изменился. Был: ${was}`,
       refresh: 'Обновить', loading: 'Загрузка…', error: 'ОШИБКА',
       status: 'Статус', previous: 'Предыдущий', delivery: 'Получение', office: 'Офис', filed: 'Подана',
       // the stage title comes from the site in Spanish, so it goes in brackets instead of into the phrase
@@ -122,6 +124,7 @@
   #mm-restore .card.loading{pointer-events:none;animation:mm-pulse 1s ease-in-out infinite}
   @keyframes mm-pulse{0%,100%{opacity:.85}50%{opacity:.4}}
   #mm-restore .warn{margin-bottom:8px;padding:6px 10px;border-radius:6px;background:#fff5f5;color:#c92a2a;font-size:13px}
+  #mm-restore .changed{margin-top:10px;padding:6px 10px;border-radius:6px;background:#fff3bf;font-weight:600;overflow-wrap:anywhere}
   #mm-restore .head{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
   #mm-restore .head .meta{margin-right:auto}
   #mm-restore .card{position:relative}
@@ -219,13 +222,17 @@
   let lastStatus = readJson(LAST_KEY, {});
   const cards = new Map();
   const busy = new Set();
+  const changes = new Map(); // case number -> status before the last change seen since the page was loaded
   let current = null; // number of the case currently shown
   let shown = null; // { num, outcome, failed } behind the card on screen, to rebuild it in another language
 
   // ---------- saved cases ----------
   function remember(num, status) {
     if (!nums.includes(num)) nums.push(num);
-    if (status) lastStatus[num] = status;
+    if (status) {
+      if (lastStatus[num] && lastStatus[num] !== status) changes.set(num, lastStatus[num]);
+      lastStatus[num] = status;
+    }
     writeJson(STORE_KEY, nums);
     writeJson(LAST_KEY, lastStatus);
   }
@@ -234,6 +241,7 @@
     if (!confirm(t.confirmDelete(num))) return false;
     nums = nums.filter(n => n !== num);
     delete lastStatus[num];
+    changes.delete(num);
     writeJson(STORE_KEY, nums);
     writeJson(LAST_KEY, lastStatus);
     cards.get(num)?.remove();
@@ -428,6 +436,7 @@
     return { card, status };
   }
 
+  // parts that depend on the case rather than on the response: refresh button and "status changed" mark
   function withActions(num, card) {
     const head = card.querySelector('.head') || card;
     const btn = el('button', {
@@ -436,6 +445,9 @@
     btn.setAttribute('aria-label', t.refresh);
     btn.innerHTML = REFRESH_ICON;
     head.append(btn);
+    if (changes.has(num) && !card.classList.contains('err')) {
+      head.after(el('div', { className: 'changed', textContent: t.changed(changes.get(num)) }));
+    }
     return card;
   }
 

@@ -16,6 +16,7 @@ Chrome extension that restores the trámite status lookup form on https://mitram
 - Progress stages (Inicio, Verificación, Producción, Embalaje, Correo), current and previous status, delivery method, office and filing date.
 - Full tracking history, including postal service events.
 - Remembers the numbers you looked up and suggests them when you focus the field; nothing is requested until you pick one.
+- Marks a case whose status changed since your previous check and shows the earlier one (only when you check it; no background checks).
 - One-click refresh, responsive layout for small windows.
 - Interface in Spanish or Russian, switchable with the ES / RU buttons (Russian by default in a Russian browser). Statuses and other texts that come from the site stay in Spanish.
 

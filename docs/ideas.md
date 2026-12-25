@@ -5,7 +5,7 @@ Backlog of ideas for the extension. An idea taken into work goes through OpenSpe
 ## First
 
 - [x] **Russian interface language** with a switch.
-- [ ] **"Status changed since the last check"** with the change date. Case numbers and last status are already kept in `localStorage`.
+- [x] **"Status changed since the last check"** with the change date. Case numbers and last status are already kept in `localStorage`.
 
 ## Later
 

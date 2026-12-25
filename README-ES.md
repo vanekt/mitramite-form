@@ -16,6 +16,7 @@ Extensión de Chrome que restaura el formulario de consulta de trámites en http
 - Etapas del proceso (Inicio, Verificación, Producción, Embalaje, Correo), estado actual y anterior, forma de entrega, oficina y fecha de inicio.
 - Historial completo de seguimiento, incluidos los movimientos del correo.
 - Recuerda los números que consultaste y te los sugiere al hacer foco en el campo; no se consulta nada hasta que elijas uno.
+- Marca el trámite cuyo estado cambió desde tu consulta anterior y muestra el estado que tenía (solo al consultarlo; no hay consultas en segundo plano).
 - Actualización con un clic y diseño adaptable a ventanas chicas.
 - Interfaz en español o ruso, que se cambia con los botones ES / RU (por defecto en ruso si el navegador está en ruso). Los estados y otros textos que vienen del sitio quedan en español.
 
