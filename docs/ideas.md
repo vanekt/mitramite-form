@@ -13,7 +13,8 @@ Backlog of ideas for the extension. An idea taken into work goes through OpenSpe
 - [ ] **Status explanations:** what a status means and what to do next. On hold: needs real data, meanings must not be invented.
 - [x] **Share button** or a link to the extension, to pass it on to someone else who is waiting.
 - [x] **Ask for a review** after a successful check, unobtrusively.
-- [ ] **Web Store description tuned for search** (DNI, RENAPER, trámite) and Russian screenshots.
+- [x] **Web Store description tuned for search** (DNI, RENAPER, trámite).
+- [ ] **New screenshots** for the Web Store and README, including Russian ones.
 - [ ] **Firefox version**, to reach users outside Chromium browsers.
 - [x] **Automated release** with GitHub Actions: build the zip and create the GitHub Release on a version tag.
 - [x] **Delivery address** (street, postal code, province) in the case card, to check it before the courier comes. Shown from `direccion`; unverified on real data, it was empty in every case checked so far.
