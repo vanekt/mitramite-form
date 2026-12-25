@@ -8,4 +8,4 @@
 
 ## 3. Check
 
-- [ ] 3.1 On the next release tag, verify the run succeeds and the release has the zip
+- [x] 3.1 On the next release tag, verify the run succeeds and the release has the zip
