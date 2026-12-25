@@ -18,7 +18,7 @@ Extensión de Chrome que restaura el formulario de consulta de trámites en http
 - Recuerda los números que consultaste y te los sugiere al hacer foco en el campo; no se consulta nada hasta que elijas uno.
 - Marca el trámite cuyo estado cambió desde tu consulta anterior y muestra el estado que tenía (solo al consultarlo; no hay consultas en segundo plano).
 - Actualización con un clic y diseño adaptable a ventanas chicas.
-- Interfaz en español o ruso, que se cambia con los botones ES / RU (por defecto en ruso si el navegador está en ruso). Los estados y otros textos que vienen del sitio quedan en español.
+- Interfaz en español, inglés o ruso, que se cambia con los botones ES / EN / RU (por defecto en inglés si el navegador está en inglés, en ruso si está en ruso y en español en los demás casos). Los estados y otros textos que vienen del sitio quedan en español.
 
 ## Instalación
 

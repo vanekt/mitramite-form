@@ -41,6 +41,21 @@
       migraciones: 'Migraciones está analizando tu trámite.',
       suspendido: 'Tu trámite se encuentra suspendido porque tenés la radicación vencida o próxima a vencer. Acercate a Migraciones para regularizar la situación.',
     },
+    en: {
+      title: 'Application status tracking', placeholder: 'Application number', check: 'Check status', language: 'Language',
+      confirmDelete: n => `Remove application #${n} from the list?`, removeTitle: 'Remove from the list',
+      changed: was => `The status has changed. Previously: ${was}`,
+      refresh: 'Refresh', loading: 'Loading…', error: 'ERROR',
+      status: 'Status', previous: 'Previous', delivery: 'Delivery', office: 'Office', filed: 'Filed',
+      // the stage title comes from the site in Spanish, so it goes in brackets instead of into the phrase
+      history: stage => (stage ? `History (${stage})` : 'History'),
+      jsonLink: 'API JSON', trackCorreo: 'Track the parcel on Correo Argentino',
+      reviewAsk: 'Did you find the extension useful?', reviewLink: 'Leave a review on the Chrome Web Store',
+      or: 'or', share: 'share the extension', copied: 'Copied',
+      cpi: 'You have applied for a Certificado de Pre-identificación. To find out the status, send a WhatsApp message to 11-5805-8813 with your first and last name or your application ID.',
+      migraciones: 'Migraciones is reviewing your application.',
+      suspendido: 'Your application is suspended because your residency has expired or is about to expire. Contact Migraciones to resolve the situation.',
+    },
     ru: {
       title: 'Отслеживание статуса заявки', placeholder: 'Номер заявки', check: 'Проверить статус', language: 'Язык',
       confirmDelete: n => `Убрать заявку #${n} из списка?`, removeTitle: 'Убрать из списка',
@@ -99,7 +114,9 @@
   };
 
   let lang = readJson(LANG_KEY, null);
-  if (lang !== 'es' && lang !== 'ru') lang = /^ru(-|$)/i.test(navigator.language) ? 'ru' : 'es';
+  if (!Object.keys(TEXTS).includes(lang)) {
+    lang = ['ru', 'en'].find(code => new RegExp(`^${code}(-|$)`, 'i').test(navigator.language)) || 'es';
+  }
   let t = TEXTS[lang];
 
   // ---------- UI ----------
