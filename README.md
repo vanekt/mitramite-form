@@ -15,6 +15,7 @@ Chrome extension that restores the trámite status lookup form on https://mitram
 - Lookup form on the page: enter a trámite number and see its status.
 - Progress stages (Inicio, Verificación, Producción, Embalaje, Correo), current and previous status, delivery method, office and filing date.
 - Full tracking history, including postal service events.
+- Link to Correo Argentino tracking once the document is with the courier.
 - Remembers the numbers you looked up and suggests them when you focus the field; nothing is requested until you pick one.
 - Marks a case whose status changed since your previous check and shows the earlier one (only when you check it; no background checks).
 - One-click refresh, responsive layout for small windows.
