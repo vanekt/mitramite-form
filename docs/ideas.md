@@ -15,7 +15,7 @@ Backlog of ideas for the extension. An idea taken into work goes through OpenSpe
 - [x] **Ask for a review** after a successful check, unobtrusively.
 - [ ] **Web Store description tuned for search** (DNI, RENAPER, trámite) and Russian screenshots.
 - [ ] **Firefox version**, to reach users outside Chromium browsers.
-- [ ] **Automated release** with GitHub Actions: build the zip and create the GitHub Release on a version tag.
+- [x] **Automated release** with GitHub Actions: build the zip and create the GitHub Release on a version tag.
 - [x] **Delivery address** (street, postal code, province) in the case card, to check it before the courier comes. Shown from `direccion`; unverified on real data, it was empty in every case checked so far.
 - [x] **DNI type and class** in the case card.
 - [x] **Toolbar popup** on the extension icon, with a button that opens mitramite.

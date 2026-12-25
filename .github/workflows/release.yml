@@ -1,0 +1,39 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check that the tag matches the manifest version
+        run: |
+          V=$(jq -r .version manifest.json)
+          if [ "$GITHUB_REF_NAME" != "v$V" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match manifest version $V"
+            exit 1
+          fi
+          echo "VERSION=$V" >> "$GITHUB_ENV"
+
+      - name: Check syntax
+        run: |
+          for f in content.js bridge.js popup/popup.js; do
+            node --check "$f"
+          done
+
+      - name: Package
+        run: |
+          mkdir -p dist
+          zip -r "dist/mitramite-form-$VERSION.zip" manifest.json content.js bridge.js popup icons _locales -x '*.DS_Store'
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" "dist/mitramite-form-$VERSION.zip" --verify-tag --generate-notes --title "$GITHUB_REF_NAME"
