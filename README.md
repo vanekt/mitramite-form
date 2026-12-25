@@ -18,6 +18,7 @@ Chrome extension that restores the trámite status lookup form on https://mitram
 - Link to Correo Argentino tracking once the document is with the courier.
 - Remembers the numbers you looked up and suggests them when you focus the field; nothing is requested until you pick one.
 - Marks a case whose status changed since your previous check and shows the earlier one (only when you check it; no background checks).
+- The toolbar popup lists your five most recently checked cases with their last known status and check date; click one to check it again.
 - One-click refresh, responsive layout for small windows.
 - Interface in Spanish, English or Russian, switchable with the ES / EN / RU buttons (by default English in an English browser, Russian in a Russian one, Spanish otherwise). Statuses and other texts that come from the site stay in Spanish.
 
@@ -39,4 +40,4 @@ Install the extension, then open https://mitramite.renaper.gob.ar/, enter a trá
 
 ## Privacy
 
-The extension sends the number you enter to the site's own status service, exactly as the original form did, and collects nothing else. Saved numbers stay in your browser's local storage on that site and can be removed from the suggestions list. See [PRIVACY.md](PRIVACY.md).
+The extension sends the number you enter to the site's own status service, exactly as the original form did, and collects nothing else. Saved numbers stay in your browser's local storage on that site and can be removed from the suggestions list. The five most recent ones are also copied to the extension's own storage in your browser for the toolbar popup. See [PRIVACY.md](PRIVACY.md).

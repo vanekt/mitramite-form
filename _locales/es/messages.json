@@ -10,5 +10,33 @@
   "popupOpen": {
     "message": "Consultar estado del trámite",
     "description": "Button in the toolbar popup that opens the mitramite site."
+  },
+  "reviewAsk": {
+    "message": "¿Te resultó útil la extensión?",
+    "description": "Review and share line at the bottom of the toolbar popup."
+  },
+  "reviewLink": {
+    "message": "Dejá una reseña en Chrome Web Store",
+    "description": "Review and share line at the bottom of the toolbar popup."
+  },
+  "reviewOr": {
+    "message": "o",
+    "description": "Review and share line at the bottom of the toolbar popup."
+  },
+  "share": {
+    "message": "compartí la extensión",
+    "description": "Review and share line at the bottom of the toolbar popup."
+  },
+  "copied": {
+    "message": "Copiado",
+    "description": "Review and share line at the bottom of the toolbar popup."
+  },
+  "popupTitle": {
+    "message": "Consulta de trámite Mitramite RENAPER",
+    "description": "Header of the toolbar popup: the extension name without the unofficial mark."
+  },
+  "popupRecent": {
+    "message": "Últimas consultas",
+    "description": "Subheading above the recent cases in the toolbar popup."
   }
 }

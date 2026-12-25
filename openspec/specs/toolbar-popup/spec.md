@@ -7,7 +7,7 @@ Lets users reach the mitramite site from the extension icon in the browser toolb
 ## Requirements
 
 ### Requirement: Open the site
-The popup SHALL offer a button that opens the mitramite site in a new tab, with no other texts or notices.
+The popup SHALL offer a button that opens the mitramite site in a new tab, under a header with the extension icon and name.
 
 #### Scenario: Button clicked
 - **WHEN** the user clicks the icon and then the button

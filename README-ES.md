@@ -18,6 +18,7 @@ Extensión de Chrome que restaura el formulario de consulta de trámites en http
 - Enlace al seguimiento de Correo Argentino cuando el documento ya está en el correo.
 - Recuerda los números que consultaste y te los sugiere al hacer foco en el campo; no se consulta nada hasta que elijas uno.
 - Marca el trámite cuyo estado cambió desde tu consulta anterior y muestra el estado que tenía (solo al consultarlo; no hay consultas en segundo plano).
+- La ventana del ícono de la extensión muestra tus cinco últimos trámites consultados, con el último estado conocido y la fecha de consulta; hacé clic en uno para volver a consultarlo.
 - Actualización con un clic y diseño adaptable a ventanas chicas.
 - Interfaz en español, inglés o ruso, que se cambia con los botones ES / EN / RU (por defecto en inglés si el navegador está en inglés, en ruso si está en ruso y en español en los demás casos). Los estados y otros textos que vienen del sitio quedan en español.
 
@@ -39,4 +40,4 @@ Instalá la extensión y luego abrí https://mitramite.renaper.gob.ar/, ingresá
 
 ## Privacidad
 
-La extensión envía el número que ingresás al servicio de consulta del propio sitio, igual que lo hacía el formulario original, y no recopila nada más. Los números guardados quedan en el almacenamiento local de tu navegador para ese sitio y podés eliminarlos desde la lista de sugerencias. Ver [PRIVACY.md](PRIVACY.md) (en inglés).
+La extensión envía el número que ingresás al servicio de consulta del propio sitio, igual que lo hacía el formulario original, y no recopila nada más. Los números guardados quedan en el almacenamiento local de tu navegador para ese sitio y podés eliminarlos desde la lista de sugerencias. Los cinco más recientes también se copian al almacenamiento propio de la extensión en tu navegador, para la ventana del ícono. Ver [PRIVACY.md](PRIVACY.md) (en inglés).

@@ -4,6 +4,8 @@
   const STORE_KEY = 'mm-restore-nums';
   const LAST_KEY = 'mm-restore-last'; // case number -> last known status, shown in the suggestions
   const LANG_KEY = 'mm-restore-lang'; // interface language, saved only when picked with the switch
+  const CHECKED_KEY = 'mm-restore-checked'; // case number -> time of the last successful check
+  const CASES_EVENT = 'mm-restore:cases'; // tells bridge.js that the saved cases have changed
   const STORE_URL = 'https://chromewebstore.google.com/detail/unofficial-mitramite-stat/afjbckgljnnaimdckbgaigfjnnmlobai';
   const REVIEWS_URL = `${STORE_URL}/reviews`;
   const HOST_SELECTORS = ['body > main > div:nth-child(1) > div', 'main', 'body'];
@@ -284,6 +286,7 @@
 
   let nums = readJson(STORE_KEY, []);
   let lastStatus = readJson(LAST_KEY, {});
+  let checked = readJson(CHECKED_KEY, {});
   const cards = new Map();
   const busy = new Set();
   const changes = new Map(); // case number -> status before the last change seen since the page was loaded
@@ -297,17 +300,23 @@
       if (lastStatus[num] && lastStatus[num] !== status) changes.set(num, lastStatus[num]);
       lastStatus[num] = status;
     }
+    checked[num] = Date.now();
     writeJson(STORE_KEY, nums);
     writeJson(LAST_KEY, lastStatus);
+    writeJson(CHECKED_KEY, checked);
+    document.dispatchEvent(new Event(CASES_EVENT));
   }
 
   function forget(num) {
     if (!confirm(t.confirmDelete(num))) return false;
     nums = nums.filter(n => n !== num);
     delete lastStatus[num];
+    delete checked[num];
     changes.delete(num);
     writeJson(STORE_KEY, nums);
     writeJson(LAST_KEY, lastStatus);
+    writeJson(CHECKED_KEY, checked);
+    document.dispatchEvent(new Event(CASES_EVENT));
     cards.get(num)?.remove();
     cards.delete(num);
     if (shown?.num === num) shown = null;
@@ -633,4 +642,11 @@
     }
   };
   mount();
+
+  // a case picked in the toolbar popup arrives as #mm=<number>; the hash is cleared so that a reload does not repeat the check
+  const requested = location.hash.match(/^#mm=(\d{1,11})$/);
+  if (requested) {
+    history.replaceState(history.state, '', location.pathname + location.search);
+    refresh(String(Number(requested[1])));
+  }
 })();

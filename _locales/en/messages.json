@@ -10,5 +10,33 @@
   "popupOpen": {
     "message": "Check application status",
     "description": "Button in the toolbar popup that opens the mitramite site."
+  },
+  "reviewAsk": {
+    "message": "Did you find the extension useful?",
+    "description": "Review and share line at the bottom of the toolbar popup."
+  },
+  "reviewLink": {
+    "message": "Leave a review on the Chrome Web Store",
+    "description": "Review and share line at the bottom of the toolbar popup."
+  },
+  "reviewOr": {
+    "message": "or",
+    "description": "Review and share line at the bottom of the toolbar popup."
+  },
+  "share": {
+    "message": "share the extension",
+    "description": "Review and share line at the bottom of the toolbar popup."
+  },
+  "copied": {
+    "message": "Copied",
+    "description": "Review and share line at the bottom of the toolbar popup."
+  },
+  "popupTitle": {
+    "message": "Mitramite RENAPER Status Form",
+    "description": "Header of the toolbar popup: the extension name without the unofficial mark."
+  },
+  "popupRecent": {
+    "message": "Recently checked",
+    "description": "Subheading above the recent cases in the toolbar popup."
   }
 }

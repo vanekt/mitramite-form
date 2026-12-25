@@ -14,6 +14,7 @@ What the extension does:
 • Tells you when the status has changed since your previous check.
 • Links to Correo Argentino tracking once your document is with the courier.
 • Remembers your trámite numbers, so you can check them in one click.
+• Shows your five latest cases in the toolbar popup; click one to check it again.
 • Lets you switch the interface between Spanish, English and Russian (statuses come from the site in Spanish).
 
 Privacy: your trámite number is sent only to the RENAPER website, as its original form did. Saved numbers stay in your browser and can be removed at any time.
@@ -33,6 +34,7 @@ Qué hace la extensión:
 • Te avisa si el estado cambió desde tu consulta anterior.
 • Enlaza al seguimiento de Correo Argentino cuando el documento ya está en el correo.
 • Recuerda tus números de trámite para consultarlos con un clic.
+• Muestra tus cinco últimos trámites en la ventana del ícono; hacé clic en uno para volver a consultarlo.
 • Permite cambiar la interfaz entre español, inglés y ruso (los estados vienen del sitio en español).
 
 Privacidad: tu número de trámite se envía solo al sitio de RENAPER, como lo hacía su formulario original. Los números guardados quedan en tu navegador y podés borrarlos cuando quieras.
@@ -52,6 +54,7 @@ No oficial: hecha por un desarrollador independiente, sin relación con RENAPER 
 • Отмечает, что статус изменился с прошлой проверки.
 • Даёт ссылку на отслеживание Correo Argentino, когда документ уже на почте.
 • Запоминает номера заявок, чтобы проверять их в один клик.
+• Показывает пять последних заявок в окне по значку расширения; по клику заявка проверяется заново.
 • Переключает интерфейс между испанским, английским и русским (статусы приходят с сайта на испанском).
 
 Конфиденциальность: номер заявки отправляется только на сайт RENAPER, как и в его прежней форме. Сохранённые номера остаются в вашем браузере, их можно удалить.

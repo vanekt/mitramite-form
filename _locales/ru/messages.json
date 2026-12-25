@@ -10,5 +10,33 @@
   "popupOpen": {
     "message": "Проверить статус заявки",
     "description": "Button in the toolbar popup that opens the mitramite site."
+  },
+  "reviewAsk": {
+    "message": "Расширение пригодилось?",
+    "description": "Review and share line at the bottom of the toolbar popup."
+  },
+  "reviewLink": {
+    "message": "Оставьте отзыв в Chrome Web Store",
+    "description": "Review and share line at the bottom of the toolbar popup."
+  },
+  "reviewOr": {
+    "message": "или",
+    "description": "Review and share line at the bottom of the toolbar popup."
+  },
+  "share": {
+    "message": "поделитесь расширением",
+    "description": "Review and share line at the bottom of the toolbar popup."
+  },
+  "copied": {
+    "message": "Скопировано",
+    "description": "Review and share line at the bottom of the toolbar popup."
+  },
+  "popupTitle": {
+    "message": "Mitramite RENAPER: форма статуса заявки",
+    "description": "Header of the toolbar popup: the extension name without the unofficial mark."
+  },
+  "popupRecent": {
+    "message": "Последние проверки",
+    "description": "Subheading above the recent cases in the toolbar popup."
   }
 }
