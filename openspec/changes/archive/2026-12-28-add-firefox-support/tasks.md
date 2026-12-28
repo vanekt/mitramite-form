@@ -14,4 +14,4 @@
 
 ## 4. Publish
 
-- [ ] 4.1 Owner submits the release zip to AMO; verify the listing is approved and the links resolve
+- [x] 4.1 Owner submits the release zip to AMO; verify the listing is approved and the links resolve

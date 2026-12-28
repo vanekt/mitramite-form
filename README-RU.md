@@ -4,6 +4,8 @@
 
 **Установите расширение, откройте https://mitramite.renaper.gob.ar/ — и форма проверки снова появится.**
 
+### Установить: [Chrome Web Store](https://chromewebstore.google.com/detail/unofficial-mitramite-stat/afjbckgljnnaimdckbgaigfjnnmlobai) · [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/mitramite-form/)
+
 Расширение для Chrome и Firefox, которое возвращает форму проверки статуса заявки на https://mitramite.renaper.gob.ar/. Оригинальная форма на сайте больше не отображается, но сервис проверки продолжает работать; расширение снова добавляет форму и показывает этапы процесса, текущий статус и историю движения.
 
 **Не связано с RENAPER и правительством Аргентины и не согласовано с ними.**
@@ -36,13 +38,7 @@
 
 ### Firefox
 
-Работает в настольном Firefox 140+. В Firefox Add-ons расширения пока нет, поэтому его загружают временно:
-
-1. Скачайте тот же ZIP из [последнего релиза](https://github.com/vanekt/mitramite-form/releases/latest); нужен релиз новее 0.3.0.
-2. Откройте `about:debugging#/runtime/this-firefox`.
-3. Нажмите **Загрузить временное дополнение** и выберите ZIP.
-
-При закрытии Firefox удаляет временные дополнения.
+Работает в настольном Firefox 140+. [**Установить из Firefox Add-ons**](https://addons.mozilla.org/firefox/addon/mitramite-form/).
 
 ## Использование
 

@@ -4,6 +4,8 @@
 
 **Instalá la extensión, abrí https://mitramite.renaper.gob.ar/ y el formulario de consulta vuelve a aparecer.**
 
+### Instalar: [Chrome Web Store](https://chromewebstore.google.com/detail/unofficial-mitramite-stat/afjbckgljnnaimdckbgaigfjnnmlobai) · [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/mitramite-form/)
+
 Extensión para Chrome y Firefox que restaura el formulario de consulta de trámites en https://mitramite.renaper.gob.ar/. El formulario original de la página ya no se muestra, pero el servicio de consulta sigue funcionando; esta extensión vuelve a agregarlo y muestra las etapas del proceso, el estado actual y el historial de seguimiento.
 
 **No está afiliada, respaldada ni conectada con el RENAPER ni con el Gobierno argentino.**
@@ -36,13 +38,7 @@ Funciona en Chrome 111+ y en otros navegadores basados en Chromium. Chrome puede
 
 ### Firefox
 
-Funciona en Firefox 140+ para computadora. La extensión todavía no está en Firefox Add-ons, así que hay que cargarla de forma temporal:
-
-1. Descargá el mismo ZIP desde el [último release](https://github.com/vanekt/mitramite-form/releases/latest); tiene que ser un release posterior a la 0.3.0.
-2. Abrí `about:debugging#/runtime/this-firefox`.
-3. Hacé clic en **Cargar complemento temporal** y elegí el ZIP.
-
-Firefox quita los complementos temporales al cerrarse.
+Funciona en Firefox 140+ para computadora. [**Instalar desde Firefox Add-ons**](https://addons.mozilla.org/firefox/addon/mitramite-form/).
 
 ## Uso
 
